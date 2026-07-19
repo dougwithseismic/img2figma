@@ -51,7 +51,9 @@ plugin makes no network requests of any kind.
 
 ## Publishing to the Figma Community
 
-Publishing is a manual flow in the desktop app — there is no API or CLI for it:
+Not required — importing from source is the intended install, and it has the
+advantage that you can read the whole builder before you run it. If you do want
+it listed, publishing is a manual flow in the desktop app with no API or CLI:
 
 1. `Plugins → Development → img2figma → Publish…`
 2. Figma assigns the canonical plugin `id` and writes it into `manifest.json`.

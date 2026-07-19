@@ -156,10 +156,9 @@ Run it, drop `scene.json` on the drop zone. One plugin serves every design;
 It runs fully offline — `networkAccess` is `["none"]` and it makes no requests
 of any kind.
 
-> Not yet on the Figma Community. Publishing is a manual flow in the desktop app
-> with no API, so it needs a human to click through it —
-> [`plugin/README.md`](plugin/README.md) has the steps and
-> [`docs/plugin-cover.jpg`](docs/plugin-cover.jpg) is a cover to start from.
+Installing from source is the intended path — the plugin is three files with no
+build step, so there is nothing to compile and nothing to trust. You can read
+all of `code.js` before running it, which is not true of a Community install.
 
 ### As a Claude Code skill
 
