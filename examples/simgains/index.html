@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SimGains — measured reconstruction</title>
+<style>
+  @font-face { font-family: "Blender Pro"; src: url("assets/BlenderPro-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+  @font-face { font-family: "Blender Pro"; src: url("assets/BlenderPro-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+  @font-face { font-family: "Blender Pro"; src: url("assets/BlenderPro-Heavy.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: block; }
+
+  /* Measured from simgains-test.png: design panel occupies x42..1236, y247..1031 => 1194x784 */
+  :root {
+    --w: 1194px;
+    --h: 784px;
+    --bg: #020203;
+    --border: #1a1b1b;
+    --ink-nav: #d1d3d3;
+    --ink-head: #bab9b8;
+    --ink-bold: #c6c6c4;
+    --ink-body: #a4a4a3;
+    --ink-dim: #9e9ea0;
+    --ink-stmt: #bdbdbe;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #08090a; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+  /* ── Root design frame ───────────────────────────────────────────── */
+  #frame {
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    font-family: "Blender Pro", sans-serif;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient floor glow behind the car */
+  #ambience {
+    position: absolute; left: 14%; top: 30%; width: 76%; height: 66%;
+    background: radial-gradient(ellipse at 50% 64%, rgba(150,158,168,0.085) 0%, rgba(90,96,104,0.035) 38%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+  }
+  /* Diagonal key-light streak echoing the source render.
+     Radial falloff, so the gradient reaches zero before the element edge —
+     a linear gradient here leaves a visible rectangular seam. */
+  #streak {
+    position: absolute; left: 40%; top: -18%; width: 74%; height: 86%;
+    background: radial-gradient(ellipse 46% 58% at 52% 46%,
+      rgba(176,182,190,0.085) 0%, rgba(140,146,154,0.042) 30%,
+      rgba(90,96,104,0.014) 56%, rgba(0,0,0,0) 78%);
+    transform: rotate(-19deg); pointer-events: none;
+  }
+
+  /* ── Car ─────────────────────────────────────────────────────────── */
+  /* The source car's bbox was x250..1111, y300..759 (aspect 1.88), but that
+     measured a different car. Forcing our render (aspect 2.50) into it with
+     object-fit:fill stretched it vertically by 33%. Size to the asset's own
+     aspect instead, anchored on the wheel-contact line at y=759 and the
+     source car's horizontal centre (x=680). */
+  #car {
+    position: absolute; left: 180px; top: 359px; width: 1000px; height: 400px;
+    object-fit: contain;
+  }
+  #car-reflection {
+    position: absolute; left: 180px; top: 759px; width: 1000px; height: 120px;
+    object-fit: contain;
+    transform: scaleY(-1); transform-origin: top center;
+    opacity: 0.14;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0) 62%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0) 62%);
+  }
+
+  /* ── Nav ─────────────────────────────────────────────────────────── */
+  #nav {
+    position: absolute; left: 0; top: 23px; width: 100%; height: 44px;
+    display: flex; align-items: center; padding: 0 38px 0 38px;
+  }
+  #nav-left  { display: flex; align-items: center; gap: 65px; }
+  #nav-right { display: flex; align-items: center; gap: 61px; margin-left: auto; }
+  #nav-center {
+    position: absolute; left: 50%; top: 0; height: 44px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 36px;
+  }
+
+  .burger { display: flex; flex-direction: column; gap: 4px; width: 16px; }
+  .burger i { display: block; height: 1.5px; background: var(--ink-nav); }
+
+  /* Blender Pro cap-height ratio measured at 0.615 (vs ~0.72 in the source
+     render's grotesque), so sizes are scaled up to match measured cap heights. */
+  .nav-link {
+    font-size: 17px; line-height: 17px; letter-spacing: 0.035em;
+    color: var(--ink-nav); text-transform: uppercase; white-space: nowrap;
+  }
+  #wordmark {
+    font-size: 17px; line-height: 17px; letter-spacing: 0.97em;
+    color: var(--ink-nav); white-space: nowrap; text-indent: 0.97em;
+  }
+  #mark { width: 42px; height: 44px; object-fit: contain; }
+
+  .bag { width: 15px; height: 18px; }
+
+  /* ── Hero copy ───────────────────────────────────────────────────── */
+  #headline {
+    position: absolute; left: 87px; top: 150px;
+    font-size: 62px; line-height: 51px; letter-spacing: -0.021em;
+    color: var(--ink-head); text-transform: uppercase; white-space: pre;
+  }
+
+  #subblock { position: absolute; left: 86px; top: 330px; display: flex; flex-direction: column; }
+  #sub-kicker {
+    font-weight: 700; font-size: 18px; line-height: 18px; letter-spacing: -0.028em;
+    color: var(--ink-bold); text-transform: uppercase; margin-bottom: 8px;
+  }
+  #sub-body {
+    font-size: 18px; line-height: 20px; letter-spacing: -0.025em;
+    color: var(--ink-body); text-transform: uppercase; white-space: pre;
+  }
+
+  /* ── Circular arrow button ───────────────────────────────────────── */
+  #cta {
+    position: absolute; left: 87px; top: 430px; width: 62px; height: 62px;
+    border-radius: 50%; background: #17181a;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #cta svg { width: 17px; height: 17px; }
+
+  /* ── Right pagination rail ───────────────────────────────────────── */
+  #rail { position: absolute; right: 41px; top: 423px; display: flex; flex-direction: column; align-items: flex-end; gap: 26px; }
+  .rail-row { display: flex; align-items: center; gap: 22px; height: 14px; }
+  #dots { display: flex; align-items: center; gap: 12px; }
+  #dots i { width: 3px; height: 3px; border-radius: 50%; background: #8d8e8f; display: block; }
+  #dots i.on { background: var(--ink-nav); }
+  .pager-num { font-size: 16px; line-height: 16px; letter-spacing: 0.02em; color: var(--ink-stmt); white-space: nowrap; }
+  .rail-arrow { width: 22px; height: 10px; }
+
+  #scrim {
+    position: absolute; right: 0; bottom: 0; width: 42%; height: 30%;
+    background: linear-gradient(300deg, rgba(2,2,3,0.82) 0%, rgba(2,2,3,0.55) 42%, rgba(2,2,3,0) 78%);
+    pointer-events: none;
+  }
+
+  /* ── Bottom copy ─────────────────────────────────────────────────── */
+  #statement {
+    position: absolute; left: 904px; top: 663px;
+    font-size: 22px; line-height: 26px; letter-spacing: -0.026em;
+    color: var(--ink-stmt); text-transform: uppercase; white-space: pre;
+  }
+  #coords {
+    position: absolute; left: 41px; top: 730px;
+    font-size: 15px; line-height: 15px; letter-spacing: -0.052em;
+    color: var(--ink-dim); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div id="frame">
+    <div id="ambience"></div>
+    <div id="streak"></div>
+
+    <img id="car-reflection" src="assets/car-trim.png" alt="" />
+    <img id="car" src="assets/car-trim.png" alt="GT3 race car" />
+
+    <nav id="nav">
+      <div id="nav-left">
+        <div class="burger"><i></i><i></i><i></i></div>
+        <span class="nav-link">GT3 Collection</span>
+      </div>
+
+      <div id="nav-center">
+        <span id="wordmark">SIMGAINS</span>
+        <img id="mark" src="assets/simgains-mark-mono.svg" alt="SimGains" />
+      </div>
+
+      <div id="nav-right">
+        <span class="nav-link">Sign in / up</span>
+        <svg class="bag" viewBox="0 0 15 18" fill="none" stroke="#d1d3d3" stroke-width="1.2">
+          <path d="M1 5h13v12H1z" /><path d="M5 5V3.5a2.5 2.5 0 0 1 5 0V5" />
+        </svg>
+      </div>
+    </nav>
+
+    <h1 id="headline">SimGains —
+Performance
+Driven</h1>
+
+    <div id="subblock">
+      <span id="sub-kicker">GT3 Collection</span>
+      <span id="sub-body">Engineered without
+compromise.</span>
+    </div>
+
+    <div id="cta">
+      <svg viewBox="0 0 17 17" fill="none" stroke="#e8e8e8" stroke-width="1.4">
+        <path d="M3 14 14 3" /><path d="M5.5 3H14v8.5" />
+      </svg>
+    </div>
+
+    <div id="rail">
+      <div class="rail-row">
+        <div id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <svg class="rail-arrow" viewBox="0 0 22 10" fill="none" stroke="#d1d3d3" stroke-width="1.1">
+          <path d="M0 5h20" /><path d="M15.5 1 20 5l-4.5 4" />
+        </svg>
+      </div>
+      <div class="rail-row">
+        <svg class="rail-arrow" viewBox="0 0 22 10" fill="none" stroke="#5a5b5d" stroke-width="1.1">
+          <path d="M22 5H2" /><path d="M6.5 1 2 5l4.5 4" />
+        </svg>
+        <span class="pager-num">01 / 04</span>
+        <svg class="rail-arrow" viewBox="0 0 22 10" fill="none" stroke="#5a5b5d" stroke-width="1.1">
+          <path d="M22 5H2" /><path d="M6.5 1 2 5l4.5 4" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="scrim"></div>
+
+    <div id="statement">Built to push limits.
+Designed to win.
+Driven by precision.</div>
+
+    <div id="coords">37.7749° N, 122.4194° W</div>
+  </div>
+</body>
+</html>

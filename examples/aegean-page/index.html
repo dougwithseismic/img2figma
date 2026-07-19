@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Aegean Escapes 2 — measured reconstruction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  /* Measured from aegean-escapes-2.png — full bleed, 1536x1024.
+     Bands: hero 0..504 | features 504..590 | destinations 590..832 | experiences 832..1024 */
+  :root {
+    --navy: #0b2540;
+    --navy-deep: #071c31;
+    --gold: #d8a862;
+    --ink: #ffffff;
+    --ink-dim: rgba(255,255,255,0.82);
+    --hair: rgba(255,255,255,0.30);
+    --paper: #ffffff;
+    --paper-tint: #f7f8fa;
+    --ink-dark: #12283f;
+    --ink-body: #5d6b7a;
+    --rule: #e6e8ec;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #10171f; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+  /* flex: none — <body> is a flex container and would otherwise shrink the
+     frame to the viewport, so every measurement would be taken at the wrong width. */
+  #frame {
+    position: relative; flex: none; width: 1536px; height: 1024px;
+    overflow: hidden; background: var(--paper);
+    font-family: "Inter", system-ui, sans-serif; color: var(--ink-dark);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ═══ shared component grammar ═══════════════════════════════════════ */
+  .kicker {
+    display: flex; align-items: center;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.17em;
+    color: var(--gold); text-transform: uppercase; white-space: nowrap;
+  }
+  .sec-head {
+    font-family: "Playfair Display", Georgia, serif; font-weight: 400;
+    font-size: 27px; line-height: 30px; letter-spacing: -0.004em;
+    color: var(--ink-dark); white-space: pre;
+  }
+  .sec-rule { width: 30px; height: 2px; background: var(--gold); }
+  .sec-body { font-size: 12.5px; line-height: 19px; color: var(--ink-body); white-space: pre; }
+
+  .link-arrow {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12.5px; font-weight: 500; color: var(--ink-dark); white-space: nowrap;
+    border-bottom: 1px solid rgba(18,40,63,0.35); padding-bottom: 4px;
+  }
+  .link-arrow svg { width: 20px; height: 9px; }
+
+  .arrow-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%; flex: none;
+    border: 1px solid var(--hair);
+  }
+  .arrow-btn[data-variant="gold"] { background: var(--gold); border-color: var(--gold); }
+  .arrow-btn svg { width: 12px; height: 9px; }
+
+  .btn {
+    display: flex; align-items: center; height: 42px; border-radius: 21px;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .btn[data-variant="primary"] {
+    gap: 30px; padding: 0 22px;
+    background: linear-gradient(100deg, #c79a5b 0%, #e5bd80 52%, #b98f52 100%);
+    color: #12212f;
+  }
+  .btn[data-variant="secondary"] {
+    gap: 12px; padding: 0 22px 0 6px; border: 1px solid var(--hair); color: var(--ink);
+  }
+  .btn svg { width: 22px; height: 9px; }
+  .btn-play {
+    display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--hair); flex: none;
+  }
+  .btn-play svg { width: 9px; height: 10px; }
+
+  /* ═══ hero ═══════════════════════════════════════════════════════════ */
+  #hero { position: absolute; left: 0; top: 0; width: 1536px; height: 505px; overflow: hidden; }
+  #hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #hero-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(9,30,53,1) 0%, rgba(9,30,53,0.97) 16%, rgba(9,30,53,0.72) 30%, rgba(9,30,53,0.25) 44%, rgba(9,30,53,0) 58%);
+  }
+
+  #nav { position: absolute; left: 44px; top: 26px; width: 1448px; height: 42px; display: flex; align-items: center; }
+  #brand { display: flex; align-items: center; gap: 16px; }
+  #brand-mark { width: 26px; height: 32px; }
+  #brand-text { font-size: 14px; letter-spacing: 0.19em; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  #nav-links { display: flex; align-items: center; gap: 38px; margin-left: 133px; }
+  .nav-link { font-size: 12.5px; color: var(--ink-dim); white-space: nowrap; }
+  #nav-right { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+  #book {
+    display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 22px;
+    border-radius: 20px; background: linear-gradient(100deg, #c79a5b 0%, #e5bd80 52%, #b98f52 100%);
+    font-size: 12.5px; font-weight: 500; color: #12212f; white-space: nowrap;
+  }
+  #burger {
+    display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+    border-radius: 50%; border: 1px solid var(--hair); flex: none;
+  }
+  #burger div { display: flex; flex-direction: column; gap: 3px; }
+  #burger i { display: block; width: 13px; height: 1.2px; background: var(--ink); }
+
+  #hero-kicker { position: absolute; left: 46px; top: 115px; display: flex; align-items: center; gap: 22px; }
+  #hero-kicker span { font-size: 12.5px; letter-spacing: 0.24em; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  #hero-kicker i { display: block; width: 42px; height: 1px; background: var(--hair); }
+  #hero-head {
+    position: absolute; left: 44px; top: 138px;
+    font-family: "Playfair Display", Georgia, serif; font-weight: 400; color: var(--ink);
+    font-size: 76px; line-height: 82px; letter-spacing: -0.006em; white-space: pre;
+  }
+  #hero-rule { position: absolute; left: 46px; top: 302px; width: 78px; height: 2px; background: var(--gold); }
+  #hero-body {
+    position: absolute; left: 46px; top: 327px;
+    font-size: 14px; line-height: 22.5px; color: var(--ink-dim); white-space: pre;
+  }
+  #hero-ctas { position: absolute; left: 45px; top: 420px; display: flex; align-items: center; gap: 20px; }
+
+  #rating {
+    position: absolute; left: 1216px; top: 404px; height: 72px;
+    display: flex; align-items: center; gap: 14px; padding: 0 18px;
+    border-radius: 10px; background: rgba(30,26,22,0.58);
+  }
+  #avatars { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.55); flex: none; object-fit: cover; }
+  #rating-copy { display: flex; flex-direction: column; gap: 2px; }
+  #stars { display: flex; gap: 2px; }
+  #stars svg { width: 11px; height: 11px; }
+  .r-score { display: flex; align-items: baseline; gap: 7px; }
+  .r-score b { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .r-score em { font-style: normal; font-size: 12px; color: var(--ink-dim); white-space: nowrap; }
+  #rating-copy > em { font-style: normal; font-size: 12px; color: var(--ink-dim); white-space: nowrap; }
+
+  /* ═══ feature bar ════════════════════════════════════════════════════ */
+  #features {
+    position: absolute; left: 0; top: 494px; width: 1010px; height: 96px;
+    background: var(--paper); border-top-right-radius: 40px;
+    display: flex; align-items: center;
+  }
+  .feat { display: flex; align-items: center; gap: 16px; padding: 0 28px; height: 52px; }
+  .feat + .feat { border-left: 1px solid var(--rule); }
+  .feat svg { width: 34px; height: 34px; flex: none; }
+  .feat-copy { display: flex; flex-direction: column; gap: 5px; }
+  .feat-copy b { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--ink-dark); white-space: nowrap; }
+  .feat-copy em { font-style: normal; font-size: 11.5px; line-height: 15px; color: var(--ink-body); white-space: pre; }
+
+  /* ═══ destinations ═══════════════════════════════════════════════════ */
+  #dest { position: absolute; left: 0; top: 590px; width: 1536px; height: 242px; background: var(--paper); }
+  #dest-copy { position: absolute; left: 50px; top: 50px; display: flex; flex-direction: column; }
+  #dest-cards { position: absolute; left: 335px; top: 50px; display: flex; gap: 10px; }
+
+  .dest-card {
+    position: relative; width: 180px; height: 190px; border-radius: 8px; overflow: hidden; flex: none;
+  }
+  .dest-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dest-card .veil {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(6,20,34,0) 42%, rgba(6,20,34,0.72) 78%, rgba(6,20,34,0.9) 100%);
+  }
+  .dest-card .cap { position: absolute; left: 13px; bottom: 13px; display: flex; flex-direction: column; gap: 4px; }
+  .dest-card .cap b { font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .dest-card .cap em { font-style: normal; font-size: 10.5px; line-height: 14px; color: var(--ink-dim); white-space: pre; }
+  .dest-card .arrow-btn { position: absolute; right: 12px; bottom: 14px; }
+
+  #yacht {
+    position: absolute; left: 1138px; top: 600px; width: 360px; height: 256px;
+    border-radius: 10px; overflow: hidden;
+  }
+  #yacht img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #yacht .veil {
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(9,28,49,0.95) 0%, rgba(9,28,49,0.85) 34%, rgba(9,28,49,0.2) 68%, rgba(9,28,49,0) 100%);
+  }
+  #yacht-copy { position: absolute; left: 26px; top: 26px; display: flex; flex-direction: column; }
+  #yacht-head {
+    font-family: "Playfair Display", Georgia, serif; font-weight: 400; color: var(--ink);
+    font-size: 22px; line-height: 27px; white-space: pre;
+  }
+  #yacht .sec-rule { margin: 12px 0 12px; }
+  #yacht-body { font-size: 12px; line-height: 18px; color: var(--ink-dim); white-space: pre; }
+  #yacht .link-arrow { margin-top: 16px; color: var(--ink); border-bottom-color: rgba(255,255,255,0.4); }
+  #yacht > .arrow-btn { position: absolute; right: 22px; bottom: 22px; width: 34px; height: 34px; }
+
+  /* ═══ experiences ════════════════════════════════════════════════════ */
+  #exp { position: absolute; left: 0; top: 832px; width: 1536px; height: 192px; background: var(--paper-tint); }
+  #exp-copy { position: absolute; left: 49px; top: 55px; display: flex; flex-direction: column; }
+  #exp-items {
+    position: absolute; left: 367px; top: 70px; display: flex; gap: 34px;
+    border-left: 1px solid var(--rule); padding-left: 0;
+  }
+  .exp-item { display: flex; align-items: flex-start; gap: 13px; width: 163px; }
+  .exp-item svg { width: 30px; height: 30px; flex: none; }
+  .exp-copy { display: flex; flex-direction: column; gap: 6px; }
+  .exp-copy b { font-size: 12.5px; font-weight: 600; color: var(--ink-dark); white-space: nowrap; }
+  .exp-copy em { font-style: normal; font-size: 11px; line-height: 15px; color: var(--ink-body); white-space: pre; }
+</style>
+</head>
+<body>
+  <div id="frame">
+
+    <!-- ═══ HERO ═══ -->
+    <div id="hero">
+      <img id="hero-photo" src="assets/hero.png" alt="" />
+      <div id="hero-scrim"></div>
+    </div>
+
+    <nav id="nav">
+      <div id="brand">
+        <svg id="brand-mark" viewBox="0 0 26 32" fill="none" stroke="#ffffff" stroke-width="1.3">
+          <path d="M2.5 11a10.5 10.5 0 0 1 21 0v19h-21V11Z" />
+          <path d="M6 19c2.4 0 2.4 1.7 4.8 1.7s2.4-1.7 4.8-1.7 2.4 1.7 4.8 1.7" />
+          <path d="M6 24c2.4 0 2.4 1.7 4.8 1.7s2.4-1.7 4.8-1.7 2.4 1.7 4.8 1.7" />
+        </svg>
+        <span id="brand-text">AEGEAN ESCAPES</span>
+      </div>
+      <div id="nav-links">
+        <span class="nav-link">Destinations</span>
+        <span class="nav-link">Experiences</span>
+        <span class="nav-link">Yacht Charters</span>
+        <span class="nav-link">Adventure</span>
+        <span class="nav-link">About Us</span>
+      </div>
+      <div id="nav-right">
+        <span id="book">Book Your Escape</span>
+        <span id="burger"><div><i></i><i></i><i></i></div></span>
+      </div>
+    </nav>
+
+    <div id="hero-kicker"><span>DISCOVER. SAIL. EXPLORE.</span><i></i></div>
+    <h1 id="hero-head">Greek Island
+Adventure</h1>
+    <div id="hero-rule"></div>
+    <p id="hero-body">Sail the turquoise Aegean, uncover hidden beaches,
+explore timeless villages, and create unforgettable
+memories in the world's most breathtaking islands.</p>
+
+    <div id="hero-ctas">
+      <span class="btn" data-component="btn" data-variant="primary">Explore Experiences
+        <svg viewBox="0 0 22 9" fill="none" stroke="#12212f" stroke-width="1.3"><path d="M0 4.5h19" /><path d="M15.5 1 19 4.5 15.5 8" /></svg>
+      </span>
+      <span class="btn" data-component="btn" data-variant="secondary">
+        <span class="btn-play"><svg viewBox="0 0 9 10" fill="#ffffff"><path d="M0 0l9 5-9 5V0Z" /></svg></span>
+        Watch the Journey
+      </span>
+    </div>
+
+    <div id="rating">
+      <img id="avatars" src="assets/avatars.png" alt="" />
+      <span id="rating-copy">
+        <span id="stars">
+          <svg viewBox="0 0 12 11" fill="#e0a65c"><path d="M6 0l1.9 3.8 4.1.6-3 2.9.7 4.1L6 9.5 2.3 11.4l.7-4.1L0 4.4l4.1-.6L6 0Z" /></svg>
+          <svg viewBox="0 0 12 11" fill="#e0a65c"><path d="M6 0l1.9 3.8 4.1.6-3 2.9.7 4.1L6 9.5 2.3 11.4l.7-4.1L0 4.4l4.1-.6L6 0Z" /></svg>
+          <svg viewBox="0 0 12 11" fill="#e0a65c"><path d="M6 0l1.9 3.8 4.1.6-3 2.9.7 4.1L6 9.5 2.3 11.4l.7-4.1L0 4.4l4.1-.6L6 0Z" /></svg>
+          <svg viewBox="0 0 12 11" fill="#e0a65c"><path d="M6 0l1.9 3.8 4.1.6-3 2.9.7 4.1L6 9.5 2.3 11.4l.7-4.1L0 4.4l4.1-.6L6 0Z" /></svg>
+          <svg viewBox="0 0 12 11" fill="#e0a65c"><path d="M6 0l1.9 3.8 4.1.6-3 2.9.7 4.1L6 9.5 2.3 11.4l.7-4.1L0 4.4l4.1-.6L6 0Z" /></svg>
+        </span>
+        <span class="r-score"><b>4.9/5</b></span>
+        <em>from 2,500+ travelers</em>
+        <em>Unforgettable escapes. Every time.</em>
+      </span>
+    </div>
+
+    <!-- ═══ FEATURE BAR ═══ -->
+    <div id="features">
+      <div class="feat" data-component="feat">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#12283f" stroke-width="1.1">
+          <path d="M17 3v23" /><path d="M17 6 7 26h10V6Z" /><path d="M19.5 11v15h8.5L19.5 11Z" /><path d="M3 29h28" />
+        </svg>
+        <span class="feat-copy"><b>SAIL</b><em>Crystal-clear
+waters</em></span>
+      </div>
+      <div class="feat" data-component="feat">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#12283f" stroke-width="1.1">
+          <path d="M17 12v19" /><path d="M17 12c-5-5-12-3.5-13.6 1.7 4.3-2.6 7.6-.9 9.4 1.7" />
+          <path d="M17 12c5-5 12-3.5 13.6 1.7-4.3-2.6-7.6-.9-9.4 1.7" /><path d="M17 12c-2.5-6 .9-10.2 5.1-10.2-2.5 2.5-2.5 6-.9 7.6" />
+          <path d="M10 31h14" />
+        </svg>
+        <span class="feat-copy"><b>DISCOVER</b><em>Hidden beaches
+&amp; secret spots</em></span>
+      </div>
+      <div class="feat" data-component="feat">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#12283f" stroke-width="1.1">
+          <path d="M17 3a6 6 0 0 1 6 6c0 4.2-6 10.2-6 10.2S11 13.2 11 9a6 6 0 0 1 6-6Z" /><circle cx="17" cy="9" r="2" />
+          <path d="M5 22v10l7.6-2.5 8.4 2.5 7.6-2.5V19.5L21 22l-8.4-2.5L5 22Z" />
+        </svg>
+        <span class="feat-copy"><b>EXPERIENCE</b><em>Local culture &amp;
+epic adventures</em></span>
+      </div>
+      <div class="feat" data-component="feat">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#12283f" stroke-width="1.1">
+          <path d="M3 10.5h6l2.5-3.5h11L25 10.5h6v17H3v-17Z" /><circle cx="17" cy="18" r="5.5" />
+        </svg>
+        <span class="feat-copy"><b>MEMORIES</b><em>Moments that
+last forever</em></span>
+      </div>
+    </div>
+
+    <!-- ═══ DESTINATIONS ═══ -->
+    <div id="dest">
+      <div id="dest-copy">
+        <span class="kicker" data-component="kicker">Handpicked Destinations</span>
+        <h2 class="sec-head" style="margin-top:14px;">Iconic Islands.
+Endless Discovery.</h2>
+        <p class="sec-body" style="margin-top:26px;">From the iconic whitewashed villages of Santorini
+to the wild beauty of Milos, our destinations offer
+the perfect blend of adventure and relaxation.</p>
+        <span class="link-arrow" data-component="link-arrow" data-variant="dark" style="margin-top:9px;">View All Destinations
+          <svg viewBox="0 0 20 9" fill="none" stroke="#12283f" stroke-width="1.2"><path d="M0 4.5h17" /><path d="M13.5 1 17 4.5 13.5 8" /></svg>
+        </span>
+      </div>
+
+      <div id="dest-cards">
+        <div class="dest-card" data-component="dest-card">
+          <img src="assets/card-santorini.png" alt="" /><span class="veil"></span>
+          <span class="cap"><b>Santorini</b><em>Iconic views &amp;
+breathtaking sunsets</em></span>
+          <span class="arrow-btn" data-component="arrow-btn" data-variant="ghost">
+            <svg viewBox="0 0 12 9" fill="none" stroke="#ffffff" stroke-width="1.2"><path d="M0 4.5h9.5" /><path d="M6.5 1.5 9.5 4.5 6.5 7.5" /></svg>
+          </span>
+        </div>
+        <div class="dest-card" data-component="dest-card">
+          <img src="assets/card-milos.png" alt="" /><span class="veil"></span>
+          <span class="cap"><b>Milos</b><em>Turquoise waters &amp;
+unique landscapes</em></span>
+          <span class="arrow-btn" data-component="arrow-btn" data-variant="ghost">
+            <svg viewBox="0 0 12 9" fill="none" stroke="#ffffff" stroke-width="1.2"><path d="M0 4.5h9.5" /><path d="M6.5 1.5 9.5 4.5 6.5 7.5" /></svg>
+          </span>
+        </div>
+        <div class="dest-card" data-component="dest-card">
+          <img src="assets/card-naxos.png" alt="" /><span class="veil"></span>
+          <span class="cap"><b>Naxos</b><em>Authentic culture &amp;
+golden beaches</em></span>
+          <span class="arrow-btn" data-component="arrow-btn" data-variant="ghost">
+            <svg viewBox="0 0 12 9" fill="none" stroke="#ffffff" stroke-width="1.2"><path d="M0 4.5h9.5" /><path d="M6.5 1.5 9.5 4.5 6.5 7.5" /></svg>
+          </span>
+        </div>
+        <div class="dest-card" data-component="dest-card">
+          <img src="assets/card-folegandros.png" alt="" /><span class="veil"></span>
+          <span class="cap"><b>Folegandros</b><em>Peaceful escapes &amp;
+local charm</em></span>
+          <span class="arrow-btn" data-component="arrow-btn" data-variant="ghost">
+            <svg viewBox="0 0 12 9" fill="none" stroke="#ffffff" stroke-width="1.2"><path d="M0 4.5h9.5" /><path d="M6.5 1.5 9.5 4.5 6.5 7.5" /></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div id="yacht" style="z-index:5;">
+      <img src="assets/yacht.png" alt="" /><span class="veil"></span>
+      <span id="yacht-copy">
+        <span id="yacht-head">Private Yacht
+Charters</span>
+        <span class="sec-rule"></span>
+        <span id="yacht-body">Your adventure, your way.
+Sail in luxury and explore
+hidden gems beyond
+the ordinary.</span>
+        <span class="link-arrow" data-component="link-arrow" data-variant="light">Learn More
+          <svg viewBox="0 0 20 9" fill="none" stroke="#ffffff" stroke-width="1.2"><path d="M0 4.5h17" /><path d="M13.5 1 17 4.5 13.5 8" /></svg>
+        </span>
+      </span>
+      <span class="arrow-btn" data-component="arrow-btn" data-variant="gold">
+        <svg viewBox="0 0 12 9" fill="none" stroke="#12212f" stroke-width="1.3"><path d="M0 4.5h9.5" /><path d="M6.5 1.5 9.5 4.5 6.5 7.5" /></svg>
+      </span>
+    </div>
+
+    <!-- ═══ EXPERIENCES ═══ -->
+    <div id="exp">
+      <div id="exp-copy">
+        <span class="kicker" data-component="kicker">Curated Experiences</span>
+        <h2 class="sec-head" style="margin-top:6px;">Adventures
+That Stay With You</h2>
+        <span class="sec-rule" style="margin-top:1px;"></span>
+        <p class="sec-body" style="margin-top:8px;">Handpicked experiences that bring you closer
+to the heart of the Greek islands.</p>
+      </div>
+
+      <div id="exp-items">
+        <span class="exp-item" data-component="exp-item">
+          <svg viewBox="0 0 30 30" fill="none" stroke="#12283f" stroke-width="1.1">
+            <circle cx="9" cy="5" r="2.2" /><path d="M9 8v7l5 4" /><path d="M9 12l-5 3" /><path d="M2 24c4 0 5-3 9-3s5 3 9 3 5-3 9-3" />
+          </svg>
+          <span class="exp-copy"><b>Cliff Jumping</b><em>Feel the adrenaline
+in crystal-clear waters</em></span>
+        </span>
+        <span class="exp-item" data-component="exp-item">
+          <svg viewBox="0 0 30 30" fill="none" stroke="#12283f" stroke-width="1.1">
+            <path d="M4 14h22" /><path d="M15 14a11 11 0 0 0-11 0" /><path d="M15 14v10" /><path d="M2 27c4 0 5-2 9-2s5 2 9 2 5-2 9-2" />
+          </svg>
+          <span class="exp-copy"><b>Hidden Beaches</b><em>Secluded spots only
+locals know</em></span>
+        </span>
+        <span class="exp-item" data-component="exp-item">
+          <svg viewBox="0 0 30 30" fill="none" stroke="#12283f" stroke-width="1.1">
+            <path d="M6 18h18l-2.5 6h-13L6 18Z" /><path d="M10 18V9h10v9" /><path d="M13 9V5h4v4" /><path d="M2 27c4 0 5-2 9-2s5 2 9 2 5-2 9-2" />
+          </svg>
+          <span class="exp-copy"><b>Island Hopping</b><em>Discover more islands
+in a single journey</em></span>
+        </span>
+        <span class="exp-item" data-component="exp-item">
+          <svg viewBox="0 0 30 30" fill="none" stroke="#12283f" stroke-width="1.1">
+            <path d="M5 4h8l-4 8-4-8Z" /><path d="M9 12v11" /><path d="M6 23h6" />
+            <path d="M20 5c3 0 5 2 5 5v6h-5V5Z" /><path d="M20 16v7" /><path d="M17 23h6" />
+          </svg>
+          <span class="exp-copy"><b>Local Flavors</b><em>Savor authentic Greek
+cuisine &amp; wines</em></span>
+        </span>
+        <span class="exp-item" data-component="exp-item">
+          <svg viewBox="0 0 30 30" fill="none" stroke="#12283f" stroke-width="1.1">
+            <circle cx="15" cy="16" r="5" /><path d="M15 6v3M15 23v3M5 16h3M22 16h3M8 9l2 2M20 21l2 2M22 9l-2 2M10 21l-2 2" />
+            <path d="M2 27h26" />
+          </svg>
+          <span class="exp-copy"><b>Sunset Moments</b><em>Unforgettable sunsets
+every single day</em></span>
+        </span>
+        <span class="exp-item" data-component="exp-item">
+          <svg viewBox="0 0 30 30" fill="none" stroke="#12283f" stroke-width="1.1">
+            <path d="M2 24 11 9l6 10" /><path d="M14 24l6-10 8 10H2" />
+          </svg>
+          <span class="exp-copy"><b>Hiking Trails</b><em>Explore breathtaking
+views on foot</em></span>
+        </span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

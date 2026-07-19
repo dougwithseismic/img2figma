@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Nominal — measured reconstruction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Inter:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  /* Measured from nominal.png: panel occupies x72..1387, y159..935 => 1316x777 */
+  :root {
+    --w: 1316px;
+    --h: 777px;
+    --cream: #feFFf9;
+    --ink: #141511;
+    --ink-nav: #454641;
+    --ink-sub: #7d7e79;
+    --rule: #e7e7e0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #5adeb7; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+  #frame {
+    position: relative; flex: none; width: var(--w); height: var(--h);
+    background: var(--cream); overflow: hidden;
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── nav ─────────────────────────────────────────────────────────── */
+  #nav {
+    position: absolute; left: 0; top: 0; width: 100%; height: 83px;
+    display: flex; align-items: center; border-bottom: 1px solid var(--rule);
+  }
+  #logo { display: flex; align-items: center; gap: 10px; margin-left: 45px; }
+  #logo-mark { width: 22px; height: 26px; }
+  #logo-text { font-size: 27px; letter-spacing: -0.025em; color: #050503; font-weight: 500; }
+
+  #nav-links { display: flex; align-items: center; gap: 21px; margin-left: 206px; }
+  .nav-link {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; line-height: 13px; letter-spacing: -0.02em; color: var(--ink-nav); white-space: nowrap;
+  }
+  .caret { width: 8px; height: 5px; }
+
+  #nav-right { display: flex; align-items: center; margin-left: auto; height: 100%; }
+  .nav-cell {
+    display: flex; align-items: center; justify-content: center;
+    height: 100%; padding: 0 23px; border-left: 1px solid var(--rule);
+    font-size: 13px; letter-spacing: -0.02em; color: var(--ink-nav); white-space: nowrap;
+  }
+
+  /* ── hero copy ───────────────────────────────────────────────────── */
+  #headline {
+    position: absolute; left: 0; top: 250px; width: 100%;
+    font-family: "Newsreader", Georgia, serif; font-weight: 300;
+    font-size: 53px; line-height: 52px; letter-spacing: -0.012em;
+    text-align: center; color: var(--ink);
+  }
+  #sub {
+    position: absolute; left: 0; top: 421px; width: 100%;
+    font-size: 15.8px; line-height: 22.5px; letter-spacing: -0.004em;
+    text-align: center; color: var(--ink-sub);
+  }
+  #cta {
+    position: absolute; left: 588px; top: 510px; width: 140px; height: 53px;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    background: #16160f; border-radius: 4px;
+    font-size: 14px; color: #fff; letter-spacing: -0.006em;
+  }
+  #cta svg { width: 13px; height: 11px; }
+
+  /* ── floating capability pills ───────────────────────────────────── */
+  /* Authored so it survives as auto-layout: the capsule is the only in-flow
+     child and hugs its label, while the badge is out of flow and overlaps it.
+     A negative margin would read as a negative gap, which Figma cannot express,
+     and the whole pill would fall back to absolute. */
+  .pill { position: absolute; display: flex; align-items: center; }
+  .pill .badge {
+    position: absolute; left: 0; top: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: 50%;
+  }
+  .pill .body {
+    display: flex; align-items: center; height: 31px; border-radius: 16px;
+    padding: 0 15px 0 44px; margin-top: 3px;
+    font-size: 14px; letter-spacing: -0.005em; color: #1d1e1a; white-space: nowrap;
+  }
+  .pill svg { width: 17px; height: 17px; }
+
+  /* ── dashboard plate ─────────────────────────────────────────────── */
+  #dash {
+    position: absolute; left: 256px; top: 686px; width: 802px; height: 200px;
+    background: #fdfdfa; border: 1px solid #ececE4; border-radius: 8px;
+    display: flex; overflow: hidden;
+  }
+  #dash-side { width: 115px; border-right: 1px solid #ececE4; padding: 18px 16px; }
+  #dash-side .mark { width: 15px; height: 18px; }
+  #dash-side p { margin-top: 30px; font-size: 12px; color: #a7a8a2; }
+  #dash-main { flex: 1; padding: 16px 22px; }
+  #dash-cols { display: flex; gap: 60px; font-size: 14px; color: #1d1e1a; }
+  #dash-stats { display: flex; gap: 60px; margin-top: 18px; align-items: baseline; }
+  .stat { display: flex; align-items: baseline; gap: 7px; }
+  .stat b { font-size: 21px; font-weight: 500; }
+  .stat span { font-size: 12px; color: #8d8e88; }
+  .due { margin-left: auto; font-size: 12px; color: #6f7069; }
+</style>
+</head>
+<body>
+  <div id="frame">
+    <nav id="nav">
+      <div id="logo">
+        <svg id="logo-mark" viewBox="0 0 22 26" fill="#050503">
+          <path d="M2 0h7l11 26h-7L2 0Z" /><path d="M0 26V3l6 6v17H0Z" /><path d="M22 0v23l-6-6V0h6Z" />
+        </svg>
+        <span id="logo-text">Nominal</span>
+      </div>
+
+      <div id="nav-links">
+        <span class="nav-link">Our Platform</span>
+        <span class="nav-link">Meet Our Agents
+          <svg class="caret" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l3 3 3-3" /></svg>
+        </span>
+        <span class="nav-link">Solutions
+          <svg class="caret" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l3 3 3-3" /></svg>
+        </span>
+        <span class="nav-link">Why Nominal
+          <svg class="caret" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l3 3 3-3" /></svg>
+        </span>
+        <span class="nav-link">Knowledge Base
+          <svg class="caret" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l3 3 3-3" /></svg>
+        </span>
+      </div>
+
+      <div id="nav-right">
+        <span class="nav-cell">Log In</span>
+        <span class="nav-cell">Book A Demo</span>
+      </div>
+    </nav>
+
+    <h1 id="headline">The first agentic AI<br />platform that actually runs<br />your accounting.</h1>
+
+    <p id="sub">Nominal plugs into your existing systems and runs your<br />accounting workflows — so your team can spend less time doing<br />the work and more time driving the business.</p>
+
+    <div id="cta">Book a Demo
+      <svg viewBox="0 0 13 11" fill="none" stroke="#fff" stroke-width="1.3"><path d="M0 5.5h11" /><path d="M7.5 2l3.5 3.5-3.5 3.5" /></svg>
+    </div>
+
+    <!-- pills: measured panel-relative positions -->
+    <div class="pill" style="left:238px; top:147px;">
+      <span class="badge" style="background:#e1e9dc;">
+        <svg viewBox="0 0 17 17" fill="none" stroke="#2a2b26" stroke-width="1.5"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 15 15" /></svg>
+      </span>
+      <span class="body" style="background:#e5ebe1;">Variance &amp; Monitoring</span>
+    </div>
+
+    <div class="pill" style="left:1086px; top:202px;">
+      <span class="badge" style="background:#efadad;">
+        <svg viewBox="0 0 17 17" fill="none" stroke="#2a2b26" stroke-width="1.6"><path d="M2 4h13M2 8.5h9M2 13h5" /></svg>
+      </span>
+      <span class="body" style="background:#f1a8af;">Journal Entry</span>
+    </div>
+
+    <div class="pill" style="left:72px; top:393px;">
+      <span class="badge" style="background:#5adfb7;">
+        <svg viewBox="0 0 17 17" fill="none" stroke="#12241d" stroke-width="1.6"><path d="M3 13V7M8.5 13V3M14 13v-4" /></svg>
+      </span>
+      <span class="body" style="background:#69d1af;">Reconciliation</span>
+    </div>
+
+    <div class="pill" style="left:988px; top:426px;">
+      <span class="badge" style="background:#b3f1dd;">
+        <svg viewBox="0 0 17 17" fill="none" stroke="#12241d" stroke-width="1.6"><path d="M2 3h13l-5 6v5l-3 1.5V9L2 3Z" /></svg>
+      </span>
+      <span class="body" style="background:#b5ebdb;">Close Coordination</span>
+    </div>
+
+    <div class="pill" style="left:313px; top:562px;">
+      <span class="badge" style="background:#f4ebbe;">
+        <svg viewBox="0 0 17 17" fill="none" stroke="#2a2b26" stroke-width="1.6"><path d="M3 5h11M5 8.5h7M3 12h11" /></svg>
+      </span>
+      <span class="body" style="background:#eddb8f;">Matching</span>
+    </div>
+
+    <div class="pill" style="left:765px; top:598px;">
+      <span class="badge" style="background:#c1c3df;">
+        <svg viewBox="0 0 17 17" fill="none" stroke="#2a2b26" stroke-width="1.5"><circle cx="8.5" cy="5" r="2.6" /><path d="M3.5 14c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6" /></svg>
+      </span>
+      <span class="body" style="background:#b5c3f3;">Intercompany</span>
+    </div>
+
+    <!-- dashboard plate, cropped by the panel edge in the source -->
+    <div id="dash">
+      <div id="dash-side">
+        <svg class="mark" viewBox="0 0 22 26" fill="#050503">
+          <path d="M2 0h7l11 26h-7L2 0Z" /><path d="M0 26V3l6 6v17H0Z" /><path d="M22 0v23l-6-6V0h6Z" />
+        </svg>
+        <p>Dashboard</p>
+      </div>
+      <div id="dash-main">
+        <div id="dash-cols">
+          <span style="width:330px;">Task Progress</span>
+          <span>By Assignee</span>
+        </div>
+        <div id="dash-stats">
+          <span class="stat"><b>0%</b><span>Done</span></span>
+          <span class="due">Due: 30 Sep 2025</span>
+          <span class="stat" style="margin-left:34px;"><b style="color:#2f6df6;">0%</b><span style="color:#2f6df6;">Prepared</span></span>
+          <span class="stat"><b style="color:#1f9d63;">0%</b><span style="color:#1f9d63;">Reviewed</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

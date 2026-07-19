@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Aegean Escapes — measured reconstruction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  /* Measured from aegean-escapes.png — full bleed, 1672x941, no mockup frame. */
+  :root {
+    --w: 1672px;
+    --h: 941px;
+    --navy: #02233d;
+    --gold: #e0a65c;
+    --ink: #ffffff;
+    --ink-dim: rgba(255,255,255,0.82);
+    --hair: rgba(255,255,255,0.28);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0b1420; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+  #frame {
+    position: relative; width: var(--w); height: var(--h);
+    overflow: hidden; background: var(--navy);
+    font-family: "Inter", system-ui, sans-serif; color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Left scrim — the copy sits on this, not on the photograph. */
+  /* Falloff sampled along the source at y=430: fully navy at x=0, still ~0.9
+     by 18%, and the photograph has taken over by ~55%. */
+  #scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg,
+      rgba(2,35,61,1) 0%,
+      rgba(2,35,61,0.95) 18%,
+      rgba(2,35,61,0.62) 34%,
+      rgba(2,35,61,0.22) 46%,
+      rgba(2,35,61,0) 56%);
+  }
+
+  /* ── nav ─────────────────────────────────────────────────────────── */
+  #nav {
+    position: absolute; left: 55px; top: 37px; width: 1570px; height: 46px;
+    display: flex; align-items: center;
+  }
+  #brand { display: flex; align-items: center; gap: 22px; }
+  #brand-mark { width: 32px; height: 40px; }
+  #brand-text { font-size: 17px; letter-spacing: 0.19em; font-weight: 500; white-space: nowrap; }
+
+  #nav-links { display: flex; align-items: center; gap: 42px; margin-left: 111px; }
+  .nav-link { font-size: 15px; color: var(--ink-dim); white-space: nowrap; }
+
+  #nav-right { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+  #book {
+    display: flex; align-items: center; justify-content: center;
+    height: 44px; padding: 0 30px; border: 1px solid var(--hair); border-radius: 22px;
+    font-size: 15px; white-space: nowrap;
+  }
+  #burger {
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border: 1px solid var(--hair); border-radius: 50%; flex: none;
+  }
+  #burger div { display: flex; flex-direction: column; gap: 4px; }
+  #burger i { display: block; width: 16px; height: 1.4px; background: var(--ink); }
+
+  /* ── hero copy ───────────────────────────────────────────────────── */
+  #kicker { position: absolute; left: 57px; top: 182px; display: flex; align-items: center; gap: 30px; }
+  #kicker span { font-size: 16px; letter-spacing: 0.285em; font-weight: 500; white-space: nowrap; }
+  #kicker i { display: block; width: 55px; height: 1px; background: var(--hair); }
+
+  #headline {
+    position: absolute; left: 55px; top: 222px;
+    font-family: "Playfair Display", Georgia, serif; font-weight: 400;
+    font-size: 102.5px; line-height: 108px; letter-spacing: -0.005em; white-space: pre;
+  }
+  #rule { position: absolute; left: 56px; top: 458px; width: 103px; height: 2px; background: var(--gold); }
+
+  #para {
+    position: absolute; left: 56px; top: 488px;
+    font-size: 19px; line-height: 30.5px; letter-spacing: -0.004em; color: var(--ink-dim); white-space: pre;
+  }
+
+  /* ── CTA row ─────────────────────────────────────────────────────── */
+  #ctas { position: absolute; left: 54px; top: 626px; display: flex; align-items: center; gap: 24px; }
+  #cta-gold {
+    display: flex; align-items: center; gap: 40px;
+    height: 56px; padding: 0 30px; border-radius: 28px;
+    background: linear-gradient(100deg, #c79a5b 0%, #e5bd80 52%, #b98f52 100%);
+    color: #12212f; font-size: 16px; font-weight: 600; white-space: nowrap;
+  }
+  #cta-gold svg { width: 30px; height: 11px; }
+  #cta-ghost {
+    display: flex; align-items: center; gap: 15px;
+    height: 56px; padding: 0 28px 0 8px; border-radius: 28px;
+    border: 1px solid var(--hair); font-size: 16px; white-space: nowrap;
+  }
+  #play {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--hair); flex: none;
+  }
+  #play svg { width: 11px; height: 12px; }
+
+  /* ── feature bar ─────────────────────────────────────────────────── */
+  #features {
+    position: absolute; left: 54px; top: 738px; height: 112px;
+    display: flex; align-items: stretch;
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 14px;
+    background: rgba(2,35,61,0.30);
+  }
+  .feat { display: flex; align-items: center; gap: 18px; padding: 0 26px; }
+  .feat + .feat { border-left: 1px solid rgba(255,255,255,0.16); }
+  .feat svg { width: 40px; height: 40px; flex: none; }
+  .feat-copy { display: flex; flex-direction: column; gap: 7px; }
+  .feat-copy b { font-size: 14px; font-weight: 500; letter-spacing: 0.15em; white-space: nowrap; }
+  .feat-copy em { font-style: normal; font-size: 14px; line-height: 19px; color: var(--ink-dim); white-space: pre; }
+
+  /* ── rating card ─────────────────────────────────────────────────── */
+  #rating {
+    position: absolute; left: 1263px; top: 796px; height: 96px;
+    display: flex; align-items: center; gap: 18px; padding: 0 24px;
+    border-radius: 12px; background: rgba(28,26,24,0.55);
+  }
+  #avatars { width: 62px; height: 62px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.5); flex: none; object-fit: cover; }
+  #rating-copy { display: flex; flex-direction: column; gap: 5px; }
+  #stars { display: flex; gap: 3px; }
+  #stars svg { width: 15px; height: 14px; }
+  #rating-copy b { font-size: 16px; font-weight: 600; white-space: nowrap; }
+  #rating-copy em { font-style: normal; font-size: 15px; color: var(--ink-dim); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div id="frame">
+    <img id="photo" src="assets/plate.png" alt="" />
+    <div id="scrim"></div>
+
+    <nav id="nav">
+      <div id="brand">
+        <svg id="brand-mark" viewBox="0 0 32 40" fill="none" stroke="#ffffff" stroke-width="1.4">
+          <path d="M3 14a13 13 0 0 1 26 0v24H3V14Z" />
+          <path d="M7 24c3 0 3 2 6 2s3-2 6-2 3 2 6 2" />
+          <path d="M7 30c3 0 3 2 6 2s3-2 6-2 3 2 6 2" />
+        </svg>
+        <span id="brand-text">AEGEAN ESCAPES</span>
+      </div>
+
+      <div id="nav-links">
+        <span class="nav-link">Destinations</span>
+        <span class="nav-link">Experiences</span>
+        <span class="nav-link">Yacht Charters</span>
+        <span class="nav-link">Adventure</span>
+        <span class="nav-link">About Us</span>
+      </div>
+
+      <div id="nav-right">
+        <span id="book">Book Your Escape</span>
+        <span id="burger"><div><i></i><i></i><i></i></div></span>
+      </div>
+    </nav>
+
+    <div id="kicker"><span>DISCOVER. SAIL. EXPLORE.</span><i></i></div>
+
+    <h1 id="headline">Greek Island
+Adventure</h1>
+
+    <div id="rule"></div>
+
+    <p id="para">Sail the turquoise Aegean, uncover hidden beaches,
+explore timeless villages, and create unforgettable
+memories in the world's most breathtaking islands.</p>
+
+    <div id="ctas">
+      <span id="cta-gold">Explore Experiences
+        <svg viewBox="0 0 30 11" fill="none" stroke="#12212f" stroke-width="1.4"><path d="M0 5.5h27" /><path d="M23 1.5 27 5.5 23 9.5" /></svg>
+      </span>
+      <span id="cta-ghost">
+        <span id="play"><svg viewBox="0 0 11 12" fill="#ffffff"><path d="M0 0l11 6-11 6V0Z" /></svg></span>
+        Watch the Journey
+      </span>
+    </div>
+
+    <div id="features">
+      <div class="feat">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#ffffff" stroke-width="1.1">
+          <path d="M20 4v26" /><path d="M20 8 8 30h12V8Z" /><path d="M23 14v16h10L23 14Z" /><path d="M4 34h32" />
+        </svg>
+        <span class="feat-copy"><b>SAIL</b><em>Crystal-clear
+waters</em></span>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#ffffff" stroke-width="1.1">
+          <path d="M20 14v22" /><path d="M20 14c-6-6-14-4-16 2 5-3 9-1 11 2" /><path d="M20 14c6-6 14-4 16 2-5-3-9-1-11 2" />
+          <path d="M20 14c-3-7 1-12 6-12-3 3-3 7-1 9" /><path d="M12 36h16" />
+        </svg>
+        <span class="feat-copy"><b>DISCOVER</b><em>Hidden beaches
+&amp; secret spots</em></span>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#ffffff" stroke-width="1.1">
+          <path d="M20 4a7 7 0 0 1 7 7c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 7-7Z" /><circle cx="20" cy="11" r="2.4" />
+          <path d="M6 26v12l9-3 10 3 9-3V23l-9 3-10-3-9 3Z" />
+        </svg>
+        <span class="feat-copy"><b>EXPERIENCE</b><em>Local culture &amp;
+epic adventures</em></span>
+      </div>
+    </div>
+
+    <div id="rating">
+      <img id="avatars" src="assets/avatars.png" alt="" />
+      <span id="rating-copy">
+        <span id="stars">
+          <svg viewBox="0 0 15 14" fill="#e0a65c"><path d="M7.5 0l2.3 4.7 5.2.8-3.7 3.6.9 5.1-4.7-2.4-4.7 2.4.9-5.1L0 5.5l5.2-.8L7.5 0Z" /></svg>
+          <svg viewBox="0 0 15 14" fill="#e0a65c"><path d="M7.5 0l2.3 4.7 5.2.8-3.7 3.6.9 5.1-4.7-2.4-4.7 2.4.9-5.1L0 5.5l5.2-.8L7.5 0Z" /></svg>
+          <svg viewBox="0 0 15 14" fill="#e0a65c"><path d="M7.5 0l2.3 4.7 5.2.8-3.7 3.6.9 5.1-4.7-2.4-4.7 2.4.9-5.1L0 5.5l5.2-.8L7.5 0Z" /></svg>
+          <svg viewBox="0 0 15 14" fill="#e0a65c"><path d="M7.5 0l2.3 4.7 5.2.8-3.7 3.6.9 5.1-4.7-2.4-4.7 2.4.9-5.1L0 5.5l5.2-.8L7.5 0Z" /></svg>
+          <svg viewBox="0 0 15 14" fill="#e0a65c"><path d="M7.5 0l2.3 4.7 5.2.8-3.7 3.6.9 5.1-4.7-2.4-4.7 2.4.9-5.1L0 5.5l5.2-.8L7.5 0Z" /></svg>
+        </span>
+        <b>4.9/5 from 2,500+ travelers</b>
+        <em>Unforgettable escapes. Every time.</em>
+      </span>
+    </div>
+  </div>
+</body>
+</html>

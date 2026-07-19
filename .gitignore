@@ -1,0 +1,15 @@
+node_modules/
+out/
+plugin/scene.json
+*.log
+
+# Third-party licensed fonts — never redistribute. Blender Pro is commercial;
+# supply your own licensed copy locally (see README > Fonts).
+*.woff2
+*.woff
+*.ttf
+*.otf
+
+# Source mockups belong to their owners and are not redistributed here.
+assets/source.png
+examples/**/assets/
