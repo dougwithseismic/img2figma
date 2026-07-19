@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  body { font: 12px/1.5 "Inter", -apple-system, sans-serif; margin: 0; padding: 14px; color: #111; }
+  h1 { font-size: 13px; margin: 0 0 4px; }
+  p.hint { margin: 0 0 12px; color: #666; }
+  #drop {
+    border: 1.5px dashed #b8b8b8; border-radius: 6px; padding: 26px 14px;
+    text-align: center; color: #666; cursor: pointer; background: #fafafa;
+  }
+  #drop.over { border-color: #0d99ff; background: #eff8ff; color: #0d99ff; }
+  #log {
+    margin-top: 12px; font-family: ui-monospace, Menlo, monospace; font-size: 11px;
+    white-space: pre-wrap; background: #f5f5f5; border-radius: 6px; padding: 10px;
+    height: 300px; overflow: auto; color: #333;
+  }
+</style>
+</head>
+<body>
+  <h1>img2figma</h1>
+  <p class="hint">Drop a <code>scene.json</code> built by the img2figma pipeline. Everything runs locally — nothing is uploaded.</p>
+  <div id="drop">Drop scene.json here, or click to choose</div>
+  <input id="file" type="file" accept="application/json,.json" hidden />
+  <div id="log"></div>
+
+<script>
+  const drop = document.getElementById("drop");
+  const file = document.getElementById("file");
+  const logEl = document.getElementById("log");
+
+  const write = (m) => { logEl.textContent += m + "\n"; logEl.scrollTop = logEl.scrollHeight; };
+
+  const load = (f) => {
+    if (!f) return;
+    write("reading " + f.name + " (" + Math.round(f.size / 1024) + " KB)…");
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const scene = JSON.parse(r.result);
+        write("parsed. sending to plugin…");
+        parent.postMessage({ pluginMessage: { type: "import", scene } }, "*");
+      } catch (e) {
+        write("✗ invalid JSON: " + e.message);
+      }
+    };
+    r.readAsText(f);
+  };
+
+  drop.onclick = () => file.click();
+  file.onchange = () => load(file.files[0]);
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = (e) => {
+    e.preventDefault();
+    drop.classList.remove("over");
+    load(e.dataTransfer.files[0]);
+  };
+
+  onmessage = (e) => {
+    const m = e.data.pluginMessage;
+    if (m && m.type === "log") write(m.msg);
+  };
+</script>
+</body>
+</html>

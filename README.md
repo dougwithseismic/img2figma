@@ -140,10 +140,26 @@ node src/extract.mjs                       # -> plugin/scene.json
 node src/sim.mjs                           # verify without opening Figma
 ```
 
-Then in Figma: **Plugins → Development → Import plugin from manifest…** →
-`plugin/manifest.json`, run it, drop `scene.json` on the drop zone.
+### The plugin
 
-One plugin serves every design; `scene.json` is the only thing that changes.
+The Figma side lives in [`plugin/`](plugin/) — three files, no build step, no
+dependencies. See [`plugin/README.md`](plugin/README.md).
+
+**Figma desktop app required** (plugin development isn't available in the
+browser):
+
+`Menu → Plugins → Development → Import plugin from manifest…` → `plugin/manifest.json`
+
+Run it, drop `scene.json` on the drop zone. One plugin serves every design;
+`scene.json` is the only thing that changes.
+
+It runs fully offline — `networkAccess` is `["none"]` and it makes no requests
+of any kind.
+
+> Not yet on the Figma Community. Publishing is a manual flow in the desktop app
+> with no API, so it needs a human to click through it —
+> [`plugin/README.md`](plugin/README.md) has the steps and
+> [`docs/plugin-cover.jpg`](docs/plugin-cover.jpg) is a cover to start from.
 
 ### As a Claude Code skill
 

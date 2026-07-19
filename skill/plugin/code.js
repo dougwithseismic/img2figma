@@ -1,4 +1,4 @@
-// img2fig — builds a Figma scene from DOM-measured JSON.
+// img2figma — builds a Figma scene from DOM-measured JSON.
 //
 // Layout strategy is propose-then-verify: a flex container is built as a real
 // auto-layout frame first, then every child's resulting position is compared

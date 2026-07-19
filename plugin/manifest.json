@@ -1,0 +1,12 @@
+{
+  "name": "img2figma",
+  "id": "img2figma-local-dev",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "Runs entirely offline. The scene file is chosen from disk by the user; nothing leaves the document."
+  }
+}
