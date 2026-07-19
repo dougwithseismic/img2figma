@@ -6,7 +6,7 @@ per-side strokes, and actual components with instances.
 
 Not a traced bitmap. Not a vision model guessing coordinates.
 
-![Aegean Escapes, source above and reconstruction below](docs/aegean-page-compare.png)
+![Aegean Escapes, source above and reconstruction below](docs/aegean-page-compare.jpg)
 
 ---
 
@@ -62,13 +62,13 @@ dw +0`.
 <summary>More comparisons</summary>
 
 **SimGains** — dark racing hero, brand font, true vector logo
-![](docs/simgains-compare.png)
+![](docs/simgains-compare.jpg)
 
 **Nominal** — light SaaS landing, serif display, floating pills
-![](docs/nominal-compare.png)
+![](docs/nominal-compare.jpg)
 
 **Aegean hero** — full-bleed photography with a gradient scrim
-![](docs/aegean-hero-compare.png)
+![](docs/aegean-hero-compare.jpg)
 
 </details>
 
