@@ -4,7 +4,7 @@ Turn a flat image — a screenshot, mockup or concept render — into a **real,
 editable Figma file**: auto-layout frames, editable text, true vector logos,
 per-side strokes, and actual components with instances.
 
-Not a traced bitmap. Not a vision model guessing coordinates.
+It's not perfect, and Claude doesn't know how to sound like a functioning member of society, but here's a research skill. I'd love if someone could complete it!
 
 ![Aegean Escapes, source above and reconstruction below](docs/aegean-page-compare.jpg)
 
