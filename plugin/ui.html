@@ -1,12 +1,14 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8" />
+<title>Import a scene into Figma · img2figma</title>
 <style>
   body { font: 12px/1.5 "Inter", -apple-system, sans-serif; margin: 0; padding: 14px; color: #111; }
   h1 { font-size: 13px; margin: 0 0 4px; }
   p.hint { margin: 0 0 12px; color: #666; }
   #drop {
+    display: block; width: 100%; font: inherit;
     border: 1.5px dashed #b8b8b8; border-radius: 6px; padding: 26px 14px;
     text-align: center; color: #666; cursor: pointer; background: #fafafa;
   }
@@ -21,9 +23,9 @@
 <body>
   <h1>img2figma</h1>
   <p class="hint">Drop a <code>scene.json</code> built by the img2figma pipeline. Everything runs locally — nothing is uploaded.</p>
-  <div id="drop">Drop scene.json here, or click to choose</div>
+  <button type="button" id="drop">Drop scene.json here, or click to choose</button>
   <input id="file" type="file" accept="application/json,.json" hidden />
-  <div id="log"></div>
+  <div id="log" role="log" aria-label="Import progress"></div>
 
 <script>
   const drop = document.getElementById("drop");
